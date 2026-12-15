@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3FA6D6"/><stop offset="0.5" stop-color="#1D6C97"/><stop offset="1" stop-color="#172C45"/>
+  </linearGradient>
+  <radialGradient id="hl" cx="0.22" cy="0.12" r="0.6"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cy" cx="0.92" cy="0.95" r="0.55"><stop offset="0" stop-color="#B4FB95" stop-opacity="0.28"/><stop offset="1" stop-color="#B4FB95" stop-opacity="0"/></radialGradient>
+</defs><clipPath id="r"><rect width="1024" height="1024" rx="232"/></clipPath><g clip-path="url(#r)"><rect width="1024" height="1024" fill="url(#bg)"/><rect width="1024" height="1024" fill="url(#hl)"/><rect width="1024" height="1024" fill="url(#cy)"/><rect x="6" y="6" width="1012" height="1012" rx="228" fill="none" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="12"/></g><defs>
+  <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3F1FA"/>
+  </linearGradient>
+  <linearGradient id="pageR" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF6EE"/>
+  </linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+    <feOffset dy="22" result="b"/>
+    <feFlood flood-color="#06233A" flood-opacity="0.35"/>
+    <feComposite in2="b" operator="in"/>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<g filter="url(#shadow)" transform="translate(0,40)">
+  <!-- open book -->
+  <path d="M512 470 C440 425 330 415 245 438 L245 702 C330 682 440 690 512 732 Z" fill="url(#pageL)"/>
+  <path d="M512 470 C584 425 694 415 779 438 L779 702 C694 682 584 690 512 732 Z" fill="url(#pageR)"/>
+  <path d="M512 472 L512 730" stroke="#1D6C97" stroke-opacity="0.30" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#1D6C97" stroke-opacity="0.30" stroke-width="16" stroke-linecap="round" fill="none">
+    <path d="M298 512 Q380 494 462 520"/><path d="M298 572 Q380 554 462 580"/><path d="M298 632 Q360 618 420 632"/>
+    <path d="M726 512 Q644 494 562 520"/><path d="M726 572 Q644 554 562 580"/><path d="M726 632 Q664 618 604 632"/>
+  </g>
+  <!-- AI sparkles -->
+  <path fill-rule="nonzero" d="M512 196 C523 262 546 285 612 296 C546 307 523 330 512 396 C501 330 478 307 412 296 C478 285 501 262 512 196 Z" fill="#B4FB95"/>
+  <path d="M652 196 C657 222 666 231 692 236 C666 241 657 250 652 276 C647 250 638 241 612 236 C638 231 647 222 652 196 Z" fill="#FFFFFF"/>
+  <circle cx="384" cy="226" r="15" fill="#FFFFFF" fill-opacity="0.85"/>
+</g></svg>

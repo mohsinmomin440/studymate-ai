@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Native splash: plain app background. The animated logo is drawn by
+     Flutter (lib/core/splash.dart) as soon as the engine starts. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
-        <bitmap android:gravity="fill" android:src="@drawable/background"/>
-    </item>
-    <item>
-        <bitmap android:gravity="center" android:src="@drawable/splash"/>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#2F78A6"
+                android:centerColor="#1C2B42"
+                android:endColor="#1F3A55"
+                android:type="linear" />
+        </shape>
     </item>
 </layer-list>
