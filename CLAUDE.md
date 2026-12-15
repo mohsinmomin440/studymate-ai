@@ -20,9 +20,10 @@ Guidance for Claude Code when working in this repository.
 flutter pub get
 flutter analyze          # must stay at "No issues found"
 flutter test             # test/study_logic_test.dart
-flutter build apk --debug
+flutter build apk --release --split-per-abi --dart-define-from-file=.env   # keys come from the git-ignored .env (never hard-code them in config.dart)
 npx supabase db push              # apply supabase/migrations
-npx supabase functions deploy     # deploy Edge Functions
+npx supabase functions deploy     # deploy Edge Functions (AI limits live in _shared/auth.ts)
+npx deno check supabase/functions/*/index.ts
 ```
 
 ## Architecture

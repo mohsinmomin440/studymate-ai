@@ -16,7 +16,7 @@
 ![Gemini](https://img.shields.io/badge/Google%20Gemini-AI-8E75B2?logo=googlegemini&logoColor=white)
 ![Riverpod](https://img.shields.io/badge/State-Riverpod%203-00B0FF)
 ![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 [**⬇️ Download**](#️-download) · [**✨ Features**](#-features) · [**📸 Screenshots**](#-screenshots) · [**🛠 Tech stack**](#-tech-stack) · [**🚀 Run it yourself**](#-run-it-yourself)
 
@@ -34,7 +34,7 @@ Students juggle PDFs, notes, deadlines and exams in five different apps. StudyMa
 - 🗓️ Let AI build a **daily or weekly study timetable** from your subjects, tasks and exams
 - ⏱️ Stay focused with a **Pomodoro timer** and watch your streak grow
 
-Free and open source. Your data is private: every database row is protected so only you can see it.
+Free and open source (GPL-3.0). Your data is private: every database row is protected so only you can see it.
 
 ## 📸 Screenshots
 
@@ -132,10 +132,11 @@ Each write waits for the database, then updates the screen. If a write fails, th
 ```powershell
 git clone https://github.com/mohsinmomin440/studymate-ai.git
 cd studymate-ai
+cp .env.example .env         # then put your Supabase URL and key in .env
 flutter pub get
-flutter run
+flutter run --dart-define-from-file=.env
 flutter test                     # unit tests for SM-2, streak, weekly totals
-flutter build apk --release --split-per-abi
+flutter build apk --release --split-per-abi --dart-define-from-file=.env
 ```
 
 To use your own backend, create a Supabase project and deploy it:
@@ -147,7 +148,7 @@ npx supabase functions deploy
 npx supabase secrets set GEMINI_API_KEY=...
 ```
 
-Then point the app at your project with `--dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...`.
+Keys are never stored in the code: the app reads them from your git-ignored `.env` at build time. In VS Code just press F5 (`.vscode/launch.json` passes the file for you).
 Sign-in providers (Google, GitHub, guest, email code, SMTP) are set up in the dashboards: see **[docs/LOGIN_SETUP.md](docs/LOGIN_SETUP.md)**.
 
 ## 🤝 Contributing
@@ -168,4 +169,14 @@ If StudyMate AI helps you study, **give the repo a star**. It helps other studen
 
 ## 📄 License
 
-[MIT](LICENSE) © Mohsin Momin
+Copyright © 2024-2026 **Mohsin Momin**
+
+StudyMate AI is free software: you can redistribute it and/or modify it under the terms of the **[GNU General Public License v3.0](LICENSE)**.
+
+In short: you may use, study and change this code, but if you share or publish a modified version (including an app built from it) you must
+
+- release its **full source code** under the same GPL-3.0 license,
+- keep this **copyright notice** and credit the original project,
+- clearly mark what you changed.
+
+You may not take this code into a closed-source app. Versions up to v2.6.0 were released under the MIT license.
