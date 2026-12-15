@@ -1,7 +1,7 @@
 name: studymate_ai
-description: "StudyMate AI Ã¢â‚¬â€ your AI-powered study companion."
+description: "StudyMate AI ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â your AI-powered study companion."
 publish_to: 'none'
-version: 2.6.0+9 # keep AppConfig.version in lib/core/config.dart the same
+version: 2.6.1+10 # keep AppConfig.version in lib/core/config.dart the same
 
 environment:
   sdk: ^3.13.5
