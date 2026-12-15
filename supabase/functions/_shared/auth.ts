@@ -9,11 +9,15 @@ export interface AuthenticatedContext {
   adminClient: SupabaseClient;
 }
 
-const HOURLY_AI_LIMIT = 60;
+// Limits that protect the Gemini quota if someone copies the app or spams it.
+const HOURLY_AI_LIMIT = 60; // per signed-in student
+const GUEST_DAILY_AI_LIMIT = 10; // guests are free to create, so keep them small
+const GLOBAL_DAILY_AI_LIMIT = 1200; // all users together (Gemini free tier is ~1500/day)
 
 /**
  * Verifies the caller's Supabase JWT, confirms profile existence, and enforces
- * per-user hourly AI rate limits before invoking Gemini.
+ * AI rate limits (per student per hour, per guest per day, and a global
+ * daily cap) before invoking Gemini.
  */
 export async function requireAuthenticatedAiUser(
   req: Request,
@@ -55,23 +59,34 @@ export async function requireAuthenticatedAiUser(
   }
 
   const userId = userData.user.id;
-  const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const isGuest = userData.user.is_anonymous === true;
+  const now = Date.now();
+  const oneHourAgo = new Date(now - 60 * 60 * 1000).toISOString();
+  const oneDayAgo = new Date(now - 24 * 60 * 60 * 1000).toISOString();
 
-  // Run profile verification and rate-limit check in parallel to cut auth latency in half.
-  const [profileRes, rateRes] = await Promise.all([
-    adminClient.from("profiles").select("id").eq("id", userId).maybeSingle(),
+  // Only real Gemini calls count (not requests that were already blocked).
+  const usage = () =>
     adminClient
       .from("ai_usage_logs")
       .select("id", { count: "exact", head: true })
-      .eq("user_id", userId)
-      .gte("created_at", oneHourAgo),
+      .neq("status", "rate_limited");
+
+  // Run all checks in parallel to keep latency low.
+  const [profileRes, rateRes, globalRes] = await Promise.all([
+    adminClient.from("profiles").select("id").eq("id", userId).maybeSingle(),
+    usage().eq("user_id", userId).gte("created_at", isGuest ? oneDayAgo : oneHourAgo),
+    usage().gte("created_at", oneDayAgo),
   ]);
 
   if (profileRes.error || !profileRes.data) {
     throw new HttpError(403, "profile_missing", "User profile not initialized.");
   }
 
-  if (!rateRes.error && (rateRes.count ?? 0) >= HOURLY_AI_LIMIT) {
+  const userLimit = isGuest ? GUEST_DAILY_AI_LIMIT : HOURLY_AI_LIMIT;
+  const overUser = !rateRes.error && (rateRes.count ?? 0) >= userLimit;
+  const overGlobal = !globalRes.error && (globalRes.count ?? 0) >= GLOBAL_DAILY_AI_LIMIT;
+
+  if (overUser || overGlobal) {
     runInBackground(
       logAiUsage(adminClient, {
         userId,
@@ -87,7 +102,11 @@ export async function requireAuthenticatedAiUser(
     throw new HttpError(
       429,
       "rate_limited",
-      `Hourly AI usage limit (${HOURLY_AI_LIMIT} requests/hour) reached. Please try again later.`,
+      overGlobal
+        ? "StudyMate AI is very busy today. Please try again tomorrow."
+        : isGuest
+          ? `Guest accounts can use AI ${GUEST_DAILY_AI_LIMIT} times a day. Sign in with Google or email for more.`
+          : `Hourly AI limit (${HOURLY_AI_LIMIT} requests/hour) reached. Please try again later.`,
     );
   }
 
@@ -102,8 +121,8 @@ export async function requireAuthenticatedAiUser(
  * Schedules non-blocking background persistence (e.g., usage logging) via
  * Supabase EdgeRuntime.waitUntil when available so responses return immediately.
  */
-export function runInBackground(task: Promise<unknown>): void {
-  const safe = task.catch(() => {});
+export function runInBackground(task: PromiseLike<unknown>): void {
+  const safe = Promise.resolve(task).catch(() => {});
   const edgeRuntime = (
     globalThis as unknown as {
       EdgeRuntime?: { waitUntil?: (p: Promise<unknown>) => void };
