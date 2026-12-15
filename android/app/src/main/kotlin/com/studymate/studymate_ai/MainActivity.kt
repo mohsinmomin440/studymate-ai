@@ -1,5 +1,6 @@
 package com.studymate.studymate_ai
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// FlutterFragmentActivity is needed for the fingerprint / face unlock prompt (local_auth).
+class MainActivity : FlutterFragmentActivity()
