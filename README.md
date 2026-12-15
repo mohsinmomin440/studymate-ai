@@ -1,33 +1,98 @@
+<div align="center">
+
+<img src="docs/screenshots/banner.png" alt="StudyMate AI – your AI study partner" width="100%">
+
 # StudyMate AI
 
-An AI study companion for students, built with **Flutter** and **Supabase**, using **Google Gemini** for its AI features.
+**An AI study partner for students: summarise notes, ask questions about your PDFs, make flashcards and get a study plan, all in one beautiful app.**
 
-## Features
+[![Download APK](https://img.shields.io/github/v/release/mohsinmomin440/studymate-ai?label=Download%20APK&logo=android&logoColor=white&color=3FA6D6&style=for-the-badge)](https://github.com/mohsinmomin440/studymate-ai/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/mohsinmomin440/studymate-ai/total?color=B4FB95&labelColor=1C2B42&style=for-the-badge)](https://github.com/mohsinmomin440/studymate-ai/releases)
+[![Stars](https://img.shields.io/github/stars/mohsinmomin440/studymate-ai?color=F5A524&labelColor=1C2B42&style=for-the-badge)](https://github.com/mohsinmomin440/studymate-ai/stargazers)
 
-| Module | What a student can do |
+![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3-0175C2?logo=dart&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ECF8E?logo=supabase&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-AI-8E75B2?logo=googlegemini&logoColor=white)
+![Riverpod](https://img.shields.io/badge/State-Riverpod%203-00B0FF)
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+[**⬇️ Download**](#️-download) · [**✨ Features**](#-features) · [**📸 Screenshots**](#-screenshots) · [**🛠 Tech stack**](#-tech-stack) · [**🚀 Run it yourself**](#-run-it-yourself)
+
+</div>
+
+---
+
+## 💡 Why StudyMate AI?
+
+Students juggle PDFs, notes, deadlines and exams in five different apps. StudyMate AI puts them in **one place** and adds an AI that actually reads *your* material:
+
+- 📄 Upload a PDF → get a **summary and exam-ready key points** in seconds
+- 💬 **Ask questions about your own notes**: answers come only from your note, not the internet
+- 🃏 Turn a chapter into **flashcards** and revise with spaced repetition
+- 🗓️ Let AI build a **daily or weekly study timetable** from your subjects, tasks and exams
+- ⏱️ Stay focused with a **Pomodoro timer** and watch your streak grow
+
+Free and open source. Your data is private: every database row is protected so only you can see it.
+
+## 📸 Screenshots
+
+<div align="center">
+
+| Home | Subjects | Focus mode |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/home.png" width="250" alt="Home dashboard"> | <img src="docs/screenshots/subjects.png" width="250" alt="Subjects"> | <img src="docs/screenshots/focus.png" width="250" alt="Focus timer"> |
+
+| Tasks | Progress | Sign in |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/tasks.png" width="250" alt="Tasks"> | <img src="docs/screenshots/stats.png" width="250" alt="Stats"> | <img src="docs/screenshots/login.png" width="250" alt="Sign in with Google, GitHub, email or as a guest"> |
+
+<img src="docs/screenshots/splash.png" width="200" alt="Animated startup screen"><br>
+<sub>Animated startup screen</sub>
+
+</div>
+
+## ✨ Features
+
+| | Feature | What you can do |
+|---|---|---|
+| 🤖 | **AI Summary** | One tap gives a summary and exam-ready key points for any note or PDF |
+| 💬 | **Ask AI (RAG)** | Chat with a note. Answers come only from that note (pgvector similarity search) |
+| 🃏 | **AI Flashcards** | AI builds a deck from a note, reviewed with the **SM-2** spaced-repetition algorithm |
+| 🗓️ | **AI Study Planner** | Gemini makes a daily or weekly plan from your subjects, tasks and exams |
+| 📚 | **Subjects & Notes** | Colour-coded subjects with notes, tasks and exams; write notes or upload PDFs |
+| ✅ | **Tasks** | Priority, due date and reminders; filter by Today / Upcoming / Overdue / Completed |
+| 📝 | **Exams** | Exam dates with a live countdown on Home |
+| ⏱️ | **Focus mode** | Pomodoro timer (15 / 25 / 45 / 60 min) that saves every session |
+| 📊 | **Progress** | Weekly chart, time per subject, streak and tasks done |
+| 🔐 | **Easy sign-in** | Google (one tap), GitHub, email + password, 6-digit email code, or **Skip for now** as a guest |
+| 👆 | **App lock** | Optional fingerprint / PIN lock |
+| 👤 | **Profile** | Photo, bio, college, course, semester, daily and weekly study goals |
+| 🎨 | **Ocean Glass UI** | Glassmorphism design, light / dark / auto theme, animated startup |
+
+## ⬇️ Download
+
+Get the latest APK from **[Releases](https://github.com/mohsinmomin440/studymate-ai/releases/latest)**:
+
+| File | Use it for |
 |---|---|
-| Sign in | Continue with Google (one tap), Continue with GitHub, email + password, 6-digit email code (no password), or "Skip for now" as a guest. A guest can later link Google or an email and keep all data. |
-| Profile | Photo upload, name, bio, college, course, semester, daily and weekly study goals, change password |
-| App lock | Optional fingerprint / PIN lock when the app opens |
-| Subjects | Create, edit and delete subjects, each with a colour and icon. Each subject has Notes / Tasks / Exams tabs. |
-| Tasks | Create, edit, delete and complete tasks with a subject, priority, due date and reminder. Filter by Today / Upcoming / Overdue / Completed. |
-| Exams | Add exam dates and see a countdown on Home |
-| Notes | Write notes or upload PDFs (text is read from the PDF) |
-| AI Summary | One tap gives a summary and exam-ready key points |
-| Ask AI (RAG) | Chat with a note. Answers come only from that note (pgvector similarity search). |
-| Flashcards | AI builds a deck from a note. Cards can also be added by hand. Reviews are scheduled with the SM-2 spaced-repetition algorithm. |
-| Focus | Pomodoro timer (15/25/45/60 min) that saves each study session |
-| AI Planner | Gemini makes a daily or weekly plan from your subjects, tasks and exams. Save it and tick off blocks. |
-| Stats | Weekly bar chart, time per subject, streak, tasks done |
-| Look | "Ocean Glass" glassmorphism design in light, dark or automatic theme, with an animated startup screen |
+| `StudyMate-AI-vX.Y.Z-arm64.apk` | Almost every phone made in the last 6+ years (**recommended**, smaller) |
+| `StudyMate-AI-vX.Y.Z-universal.apk` | Any Android phone |
 
-## Tech stack
+Requires Android 7.0+. Allow "Install unknown apps" when your phone asks.
 
-- **App:** Flutter, Riverpod 3 (state), go_router (navigation), fl_chart, google_sign_in, local_auth, Urbanist font (bundled)
-- **Backend:** Supabase Auth (email, Google, GitHub, anonymous), PostgreSQL with Row Level Security, Storage, pgvector
-- **AI:** Supabase Edge Functions (Deno), which call Gemini. The API key stays on the server.
+## 🛠 Tech stack
 
-## Project structure
+| Layer | Technology |
+|---|---|
+| App | Flutter, Riverpod 3 (state), go_router (navigation), fl_chart, google_sign_in, local_auth |
+| Backend | Supabase: Auth (email, Google, GitHub, anonymous), PostgreSQL with Row Level Security, Storage, pgvector |
+| AI | Supabase Edge Functions (Deno) calling Google Gemini; the API key never leaves the server |
+| Design | "Ocean Glass" glassmorphism, Urbanist font (bundled) |
+
+<details>
+<summary><b>📁 Project structure</b></summary>
 
 ```
 lib/
@@ -55,35 +120,52 @@ supabase/
                            generate-flashcards, generate-study-plan
 ```
 
-### How data flows
-Screen → `ref.watch(xProvider)` → `XNotifier` (an `AsyncNotifier`) → Supabase.
-Each write waits for the database, then updates the list on screen. If a write fails, the student sees an error message, so nothing fails silently. Every provider watches `userIdProvider`, so all data reloads when the account changes.
+**How data flows:** Screen → `ref.watch(xProvider)` → `XNotifier` (an `AsyncNotifier`) → Supabase.
+Each write waits for the database, then updates the screen. If a write fails, the student sees an error message, so nothing fails silently. Every provider watches `userIdProvider`, so all data reloads when the account changes.
 
-## Database tables used
+**Database tables:** `profiles`, `subjects`, `tasks`, `exams`, `documents`, `document_chunks` (vector embeddings), `document_summaries`, `flashcard_decks`, `flashcards`, `flashcard_reviews`, `study_sessions`, `study_plans`, `study_plan_items`. Every table has Row Level Security, so a student can only read and write their own rows.
 
-`profiles`, `subjects`, `tasks`, `exams`, `documents`, `document_chunks` (vector embeddings), `document_summaries`, `flashcard_decks`, `flashcards`, `flashcard_reviews`, `study_sessions`, `study_plans`, `study_plan_items`
+</details>
 
-Every table has Row Level Security, so a student can only read and write their own rows.
-
-## Run
+## 🚀 Run it yourself
 
 ```powershell
+git clone https://github.com/mohsinmomin440/studymate-ai.git
+cd studymate-ai
 flutter pub get
 flutter run
-flutter test        # unit tests for SM-2, streak, weekly totals
-flutter build apk --release
+flutter test                     # unit tests for SM-2, streak, weekly totals
+flutter build apk --release --split-per-abi
 ```
 
-Deploy the backend (only needed after changing it):
+To use your own backend, create a Supabase project and deploy it:
 
 ```powershell
+npx supabase link --project-ref <your-project-ref>
 npx supabase db push
 npx supabase functions deploy
 npx supabase secrets set GEMINI_API_KEY=...
 ```
 
-Login providers (Google, GitHub, guest, email code, SMTP) are set up in the dashboards: see [docs/LOGIN_SETUP.md](docs/LOGIN_SETUP.md).
+Then point the app at your project with `--dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...`.
+Sign-in providers (Google, GitHub, guest, email code, SMTP) are set up in the dashboards: see **[docs/LOGIN_SETUP.md](docs/LOGIN_SETUP.md)**.
 
-## Download
+## 🤝 Contributing
 
-Get the latest APK from [Releases](https://github.com/mohsinmomin440/studymate-ai/releases/latest). Most phones need the `arm64` file (smaller); the universal APK works on every phone.
+Ideas, bug reports and pull requests are welcome!
+
+1. Fork the repo and create a branch: `git checkout -b feat/my-idea`
+2. Run `flutter analyze` and `flutter test`
+3. Open a pull request describing what changed and why
+
+Found a bug? [Open an issue](https://github.com/mohsinmomin440/studymate-ai/issues/new).
+
+## ⭐ Support
+
+If StudyMate AI helps you study, **give the repo a star**. It helps other students find it!
+
+[![Star History Chart](https://api.star-history.com/svg?repos=mohsinmomin440/studymate-ai&type=Date)](https://star-history.com/#mohsinmomin440/studymate-ai&Date)
+
+## 📄 License
+
+[MIT](LICENSE) © Mohsin Momin
