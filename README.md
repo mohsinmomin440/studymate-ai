@@ -1,110 +1,89 @@
-# StudyMate AI 📚
+# StudyMate AI
 
-An AI-powered Android study app built with Flutter, Riverpod, Firebase (Firestore + Gemini API), and Material 3. Features flashcards, quizzes, notes, AI tutor chat, focus timer, and progress tracking — all free with Firebase Spark plan.
+An AI study companion for students, built with **Flutter** and **Supabase**, using **Google Gemini** for its AI features.
 
-[![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-blue.svg)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.x-blue.svg)](https://dart.dev)
+## Features
 
-## ⚖️ License & Warranty
+| Module | What a student can do |
+|---|---|
+| Sign in | Continue with Google (one tap), Continue with GitHub, email + password, 6-digit email code (no password), or "Skip for now" as a guest. A guest can later link Google or an email and keep all data. |
+| Profile | Photo upload, name, bio, college, course, semester, daily and weekly study goals, change password |
+| App lock | Optional fingerprint / PIN lock when the app opens |
+| Subjects | Create, edit and delete subjects, each with a colour and icon. Each subject has Notes / Tasks / Exams tabs. |
+| Tasks | Create, edit, delete and complete tasks with a subject, priority, due date and reminder. Filter by Today / Upcoming / Overdue / Completed. |
+| Exams | Add exam dates and see a countdown on Home |
+| Notes | Write notes or upload PDFs (text is read from the PDF) |
+| AI Summary | One tap gives a summary and exam-ready key points |
+| Ask AI (RAG) | Chat with a note. Answers come only from that note (pgvector similarity search). |
+| Flashcards | AI builds a deck from a note. Cards can also be added by hand. Reviews are scheduled with the SM-2 spaced-repetition algorithm. |
+| Focus | Pomodoro timer (15/25/45/60 min) that saves each study session |
+| AI Planner | Gemini makes a daily or weekly plan from your subjects, tasks and exams. Save it and tick off blocks. |
+| Stats | Weekly bar chart, time per subject, streak, tasks done |
+| Look | "Ocean Glass" glassmorphism design in light, dark or automatic theme, with an animated startup screen |
 
-This project is licensed under the **MIT License** - Copyright (c) 2024 Mohsin Momin.
+## Tech stack
 
-### ✅ You Are Free To:
-- Use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software
-- Use commercially or privately
-- Modify for personal or team use
-- Use in any type of application (open source or proprietary)
+- **App:** Flutter, Riverpod 3 (state), go_router (navigation), fl_chart, google_sign_in, local_auth, Urbanist font (bundled)
+- **Backend:** Supabase Auth (email, Google, GitHub, anonymous), PostgreSQL with Row Level Security, Storage, pgvector
+- **AI:** Supabase Edge Functions (Deno), which call Gemini. The API key stays on the server.
 
-### ❌ Warranty Disclaimer:
-- **NO WARRANTY PROVIDED** - The software is provided "AS IS", without warranty of any kind
-- **AUTHOR NOT LIABLE** - In no event shall the authors or copyright holders be liable for any claim, damages, or other liability arising from, out of, or in connection with the software
-
-See [LICENSE](LICENSE) for full details.
-
-## ✨ Features
-
-| Feature | Description |
-|---------|-------------|
-| 🤖 AI Tutor Chat | Ask doubts, get step-by-step solutions via Gemini |
-| 📸 Doubt Scanner | Snap a photo → instant solution |
-| 📝 Notes | Rich-text notes with AI summary, key points, translation |
-| 🃏 Flashcards | SM-2 spaced repetition algorithm |
-| 📋 Quiz Generator | MCQ from any topic/note, timed option |
-| 📅 Study Planner | Day-by-day exam prep schedule |
-| ⏱️ Focus Timer | Pomodoro with session logging |
-| 📊 Progress | XP, streaks, badges, charts |
-| 🌐 Multi-language | English, ગુજરાતી, हिंदी |
-
-## 🛠️ Tech Stack
-
-- **Framework:** Flutter 3.x (Material 3)
-- **State Management:** Riverpod
-- **Backend:** Firebase (Auth, Firestore, Analytics, Crashlytics, App Check, AI Logic/Gemini)
-- **Navigation:** go_router
-- **Architecture:** Clean feature-first layered architecture
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Flutter SDK >= 3.5.0
-- Dart >= 3.5.0
-- Firebase project (Spark/free plan)
-
-### Setup
-```bash
-git clone https://github.com/mohsinmomin440/studymate-ai.git
-cd studymate-ai
-flutter pub get
-flutterfire configure   # Generate lib/firebase_options.dart
-flutter run --release
-```
-
-## 📁 Project Structure
+## Project structure
 
 ```
 lib/
-  main.dart                   # Entry point
-  app.dart                    # MaterialApp router, theme, localization
-  core/                       # Theme, router, constants, services, utils
-  shared/                     # Reusable widgets, models
-  features/                   # Feature modules (auth, chat, notes, etc.)
-l10n/                         # Localization (en, gu, hi ARB files)
-test/                         # Unit & widget tests (255+ tests)
-android/                      # Android native config
-docs/                         # Privacy policy, play store listing
+├── main.dart              starts Supabase, notifications, and the app
+├── core/
+│   ├── config.dart        Supabase URL, key and Google client id
+│   ├── auth_service.dart  every sign-in method (Google, GitHub, email code, guest)
+│   ├── app_lock.dart      fingerprint / PIN lock
+│   ├── splash.dart        animated startup screen
+│   ├── glass.dart         glass cards, gradient buttons, background
+│   ├── supabase.dart      client, signed-in user id, friendly error messages
+│   ├── theme.dart         colours, light/dark theme, theme-mode setting
+│   ├── router.dart        all routes and the sign-in redirect
+│   ├── widgets.dart       shared UI (cards, empty states, buttons, sheets)
+│   ├── ai_service.dart    calls the AI Edge Functions
+│   ├── study_logic.dart   SM-2, streak, and weekly totals (pure Dart, unit-tested)
+│   └── notifications.dart local reminders
+├── models/models.dart     data classes for each database table
+└── features/<feature>/
+    ├── <feature>_data.dart     Riverpod notifier: load, add, edit, and delete in Supabase
+    └── <feature>_screen.dart   UI
+supabase/
+├── migrations/            database schema, RLS policies, storage
+└── functions/             summarize-document, document-question-answering,
+                           generate-flashcards, generate-study-plan
 ```
 
-## 🧪 Testing
+### How data flows
+Screen → `ref.watch(xProvider)` → `XNotifier` (an `AsyncNotifier`) → Supabase.
+Each write waits for the database, then updates the list on screen. If a write fails, the student sees an error message, so nothing fails silently. Every provider watches `userIdProvider`, so all data reloads when the account changes.
 
-```bash
-flutter test                    # Run all tests (255 pass)
-flutter analyze                 # Static analysis (0 errors)
-flutter build apk --release     # Build APK
-flutter build appbundle --release  # Build AAB (67MB)
+## Database tables used
+
+`profiles`, `subjects`, `tasks`, `exams`, `documents`, `document_chunks` (vector embeddings), `document_summaries`, `flashcard_decks`, `flashcards`, `flashcard_reviews`, `study_sessions`, `study_plans`, `study_plan_items`
+
+Every table has Row Level Security, so a student can only read and write their own rows.
+
+## Run
+
+```powershell
+flutter pub get
+flutter run
+flutter test        # unit tests for SM-2, streak, weekly totals
+flutter build apk --release
 ```
 
-## 🔒 Security
+Deploy the backend (only needed after changing it):
 
-- Firestore security rules: `users/{uid}` — only owner can read/write
-- App Check enabled (Play Integrity / Debug provider)
-- No hardcoded secrets/API keys
-- Local notifications require explicit permission
+```powershell
+npx supabase db push
+npx supabase functions deploy
+npx supabase secrets set GEMINI_API_KEY=...
+```
 
-## 📄 Docs
+Login providers (Google, GitHub, guest, email code, SMTP) are set up in the dashboards: see [docs/LOGIN_SETUP.md](docs/LOGIN_SETUP.md).
 
-- [Privacy Policy](docs/privacy_policy.md)
-- [Play Store Listing](docs/play_store_listing.md)
-- [CLAUDE.md](CLAUDE.md) — Full development guide
+## Download
 
-## 👤 Author
-
-**Mohsin Momin** — github.com/mohsinmomin440
-
-## 📬 Contact
-
-For issues, feedback, or questions — open a GitHub issue or contact via the app's in-app feedback feature.
-
----
-
-*Made with ❤️ using Flutter + Firebase + Gemini AI*
+Get the latest APK from [Releases](https://github.com/mohsinmomin440/studymate-ai/releases/latest). Most phones need the `arm64` file (smaller); the universal APK works on every phone.
