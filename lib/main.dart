@@ -18,24 +18,22 @@ import 'core/theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Built without the .env values: show how to fix it instead of crashing.
+  if (!AppConfig.isConfigured) {
+    runApp(const _MissingConfigApp());
+    return;
+  }
+
   final (prefs, _, _) = await (
     SharedPreferences.getInstance(),
-    Supabase.initialize(
-      url: AppConfig.supabaseUrl,
-      publishableKey: AppConfig.supabaseAnonKey,
-    ),
+    Supabase.initialize(url: AppConfig.supabaseUrl, publishableKey: AppConfig.supabaseAnonKey),
     Notifications.init(),
   ).wait;
 
   // Fill in the Google photo for accounts that have none (runs in background).
   if (db.auth.currentSession != null) unawaited(AuthService.copyGooglePhoto());
 
-  runApp(
-    ProviderScope(
-      overrides: [prefsProvider.overrideWithValue(prefs)],
-      child: const StudyMateApp(),
-    ),
-  );
+  runApp(ProviderScope(overrides: [prefsProvider.overrideWithValue(prefs)], child: const StudyMateApp()));
 }
 
 class StudyMateApp extends ConsumerWidget {
@@ -53,6 +51,32 @@ class StudyMateApp extends ConsumerWidget {
       // One background behind every page (pages themselves are transparent).
       builder: (context, child) => AppBackground(
         child: SplashGate(child: AppLockGate(child: child ?? const SizedBox.shrink())),
+      ),
+    );
+  }
+}
+
+/// Shown only to developers who forgot `--dart-define-from-file=.env`.
+class _MissingConfigApp extends StatelessWidget {
+  const _MissingConfigApp();
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.dark(),
+      home: const Scaffold(
+        body: Center(
+          child: Padding(
+            padding: EdgeInsets.all(28),
+            child: Text(
+              'Supabase is not configured.\n\n'
+              'Copy .env.example to .env, fill in your keys, then run:\n'
+              'flutter run --dart-define-from-file=.env',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
       ),
     );
   }

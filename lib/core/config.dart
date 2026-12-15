@@ -1,19 +1,19 @@
-/// Supabase connection settings. Override with --dart-define if needed.
+/// App settings. The Supabase and Google values are NOT stored in the code:
+/// they come from the git-ignored `.env` file at build time:
+///
+///   flutter run --dart-define-from-file=.env
+///   flutter build apk --release --dart-define-from-file=.env
+///
+/// See `.env.example` for the keys.
 class AppConfig {
   const AppConfig._();
 
   /// Shown on the Profile screen. Keep in step with `version:` in pubspec.yaml.
-  static const String version = '2.6.0 (build 9)';
+  static const String version = '2.6.1 (build 10)';
 
-  static const String supabaseUrl = String.fromEnvironment(
-    'SUPABASE_URL',
-    defaultValue: 'https://wxovlxmlzzlawyfxeatj.supabase.co',
-  );
+  static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
 
-  static const String supabaseAnonKey = String.fromEnvironment(
-    'SUPABASE_ANON_KEY',
-    defaultValue: 'sb_publishable_1HO8PnNXrdEqyjit6UGUSg_6FUoQS4c',
-  );
+  static const String supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
   static const String authRedirectUrl = String.fromEnvironment(
     'SUPABASE_AUTH_REDIRECT_URL',
@@ -22,9 +22,9 @@ class AppConfig {
 
   /// Google "Web application" OAuth client id (Google Cloud Console). When it
   /// is set, "Continue with Google" uses the phone's own account picker; when
-  /// it is empty, it falls back to a browser sign-in page. Both are free.
-  static const String googleWebClientId = String.fromEnvironment(
-    'GOOGLE_WEB_CLIENT_ID',
-    defaultValue: '390135470069-401kltr67c8fmtfqnp6ls26b7qsl6gtb.apps.googleusercontent.com',
-  );
+  /// it is empty, it falls back to a browser sign-in page.
+  static const String googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+
+  /// False when the app was built without the .env values.
+  static bool get isConfigured => supabaseUrl.startsWith('https://') && supabaseAnonKey.isNotEmpty;
 }
