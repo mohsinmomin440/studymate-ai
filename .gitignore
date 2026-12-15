@@ -47,16 +47,20 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Firebase secrets
-google-services.json
-key.properties
+# Environment & Secrets (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/
+
+# Android Signing & Firebase secrets
+android/app/google-services.json
+android/key.properties
 *.jks
 *.keystore
+*.p12
 
-# Windows artifacts
-nul
 
-# Built binaries
-*.apk
-*.aab
-/release/
+# Gradle build reports
+android/build/
